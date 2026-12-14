@@ -2,4 +2,9 @@
 *.ipynb
 *.pkl
 *.csv
+mentah/
 *.json
+*.pdf
+*.bib
+Gambar/
+hasil/

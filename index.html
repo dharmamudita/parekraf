@@ -1,1303 +1,168 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>ParekrafMind — Smart Tourism Investment Intelligence for Creative Economy Growth</title>
-  <meta name="description" content="ParekrafMind: Platform analitik pola asosiasi investasi PMDN sektor pariwisata Indonesia 2025 menggunakan Apriori dan FP-Growth untuk pertumbuhan ekonomi kreatif.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143466">
+<title>ParekrafMind: Smart Tourism Investment Intelligence for Creative Economy Growth</title>
+<link rel="icon" href="logo-lampungmind.png" type="image/png">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lampung.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Leaflet GIS Map Stylesheet -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-  <!-- Modular Stylesheets -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/navbar.css">
-  <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/kpi.css">
-  <link rel="stylesheet" href="css/peta.css">
-  <link rel="stylesheet" href="css/panduan.css">
-  <link rel="stylesheet" href="css/asosiasi.css">
-  <link rel="stylesheet" href="css/kawasan.css">
-  <link rel="stylesheet" href="css/komparasi.css">
-  <link rel="stylesheet" href="css/dataset.css">
-  <link rel="stylesheet" href="css/modal.css">
-  <link rel="stylesheet" href="css/responsive.css">
+<script defer src="peta-indonesia.js"></script>
+<script defer src="peta.js"></script>
+<script defer src="proyeksi.js"></script>
+<script defer src="dashboard.js"></script>
+<script defer src="data-indonesia.js"></script>
+<script defer src="latar.js"></script>
 </head>
-<body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Floating Capsule Navigation -->
-  <header class="site-header" id="site-header">
-    <nav class="nav-capsule" aria-label="Navigasi Utama">
-      <a href="#hero" class="brand" aria-label="ParekrafMind Beranda">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#f4f4f5" stroke-width="1.7"/>
-            <circle cx="12" cy="12" r="2.8" fill="#f4f4f5"/>
-          </svg>
-        </span>
-        <span class="brand-word">Parekraf<span>Mind</span></span>
-      </a>
-
-      <span class="nav-sep" aria-hidden="true"></span>
-
-      <ul class="nav-links">
-        <li><a href="#ringkasan">Ringkasan</a></li>
-        <li><a href="#peta">Peta Spasial</a></li>
-        <li><a href="#panduan">Simulasi Modal</a></li>
-        <li><a href="#asosiasi">Asosiasi</a></li>
-        <li><a href="#dpp">Kawasan DPP</a></li>
-        <li><a href="#komparasi">Komparasi</a></li>
-        <li><a href="#dataset">Dataset</a></li>
-      </ul>
-
-      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
-        <span class="toggle-text" id="toggle-text">MENU</span>
-        <span class="toggle-bars-wrap">
-          <span class="toggle-bar bar-1"></span>
-          <span class="toggle-bar bar-2"></span>
-        </span>
-      </button>
+<body id="atas">
+<header class="masthead">
+  <div class="wrap top">
+    <a href="#atas" class="brand"><img src="logo-lampungmind.png" width="38" height="38" alt="">ParekrafMind</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#wilayah"><span class="nav-icon nav-pin" aria-hidden="true"></span>Peta wilayah</a>
+      <a href="#ringkas"><span class="nav-icon nav-bars" aria-hidden="true"></span>Investasi</a>
+      <a href="#proyeksi"><span class="nav-icon nav-trend" aria-hidden="true"></span>Proyeksi</a>
+      <a href="#pola" aria-label="Sinyal peluang"><span class="nav-icon nav-signal" aria-hidden="true"></span><span class="nav-label-desktop">Sinyal peluang</span><span class="nav-label-mobile">Peluang</span></a>
     </nav>
-  </header>
-
-  <!-- Modern Editorial Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-menu" aria-hidden="true">
-    <div class="mobile-drawer-sheet">
-      <div class="mobile-drawer-head">
-        <div class="m-head-brand">
-          <span class="brand-mark sm">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#f4f4f5" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="#f4f4f5"/></svg>
-          </span>
-          <span class="brand-word">Parekraf<span>Mind</span></span>
-          <span class="m-head-tag">MENU</span>
-        </div>
-        <button class="mobile-close-btn" id="mobile-close" aria-label="Tutup menu">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-
-      <div class="mobile-nav-cards">
-        <a href="#hero" class="m-nav-card m-link">
-          <div class="m-card-num">00</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Beranda Utama</div>
-            <div class="m-card-sub">Data Mining 2 · Ekosistem Pariwisata 2025</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#ringkasan" class="m-nav-card m-link">
-          <div class="m-card-num">01</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Ringkasan Modal</div>
-            <div class="m-card-sub">Telemetri PMDN Rp 52,76 T &amp; 38 Provinsi</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#peta" class="m-nav-card m-link">
-          <div class="m-card-num">02</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Peta Geospasial</div>
-            <div class="m-card-sub">Choropleth Nusantara &amp; 10 Destinasi Prioritas</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#panduan" class="m-nav-card m-link">
-          <div class="m-card-num">03</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Simulasi Modal</div>
-            <div class="m-card-sub">Keselarasan Sektor &amp; Kaidah Asosiasi Daerah</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#asosiasi" class="m-nav-card m-link">
-          <div class="m-card-num">04</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Pola Asosiasi</div>
-            <div class="m-card-sub">131 Kaidah Apriori &amp; FP-Growth Tervalidasi</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#dpp" class="m-nav-card m-link">
-          <div class="m-card-num">05</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Kawasan DPP</div>
-            <div class="m-card-sub">10 Destinasi Prioritas Nasional</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#komparasi" class="m-nav-card m-link">
-          <div class="m-card-num">06</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Komparasi Algoritma</div>
-            <div class="m-card-sub">Apriori vs FP-Growth Benchmark</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-        <a href="#dataset" class="m-nav-card m-link">
-          <div class="m-card-num">07</div>
-          <div class="m-card-body">
-            <div class="m-card-title">Dataset Lengkap</div>
-            <div class="m-card-sub">Tabel 1.471 Transaksi &amp; Ekspor CSV</div>
-          </div>
-          <span class="m-card-arrow">↗</span>
-        </a>
-      </div>
-
-      <div class="mobile-drawer-foot">
-        <div class="m-foot-stat">
-          <span>Total Realisasi PMDN</span>
-          <strong>Rp 52,76 Triliun</strong>
-        </div>
-        <a href="#dataset" class="btn-primary sm m-link" style="text-decoration:none; justify-content:center; width:100%;">
-          <span>Buka Tabel Dataset 2025</span>
-        </a>
-      </div>
-    </div>
+    <a class="source" href="https://data.bkpm.go.id/dataset">Satu Data BKPM &#8599;</a>
   </div>
-
-  <!-- =====================================================================
-       SECTION 1: ZERO-OVERLAP KINETIC MOTION HERO
-  ===================================================================== -->
-  <section class="hero" id="hero">
-    <!-- Cinematic Video Background Layer (only Slide 0 decodes on initial load) -->
-    <div class="hero-video-layer" aria-hidden="true">
-      <video class="hero-vid active" id="hero-vid-0" src="video11.mp4" muted loop playsinline autoplay preload="auto"></video>
-      <video class="hero-vid" id="hero-vid-1" src="video22.mp4" muted loop playsinline preload="none"></video>
-      <video class="hero-vid" id="hero-vid-2" src="video33.mp4" muted loop playsinline preload="none"></video>
+</header>
+<main>
+  <section class="hero" aria-labelledby="project-title">
+    <div class="hero-visual" aria-hidden="true">
+      <img src="pantai-krui.webp" alt="">
+      <video id="hero-video" data-src="latar-lampungmind.mp4" muted loop playsinline preload="none"></video>
     </div>
-
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-
-    <!-- Row 1: Top Kicker & Slide Controls -->
-    <div class="hero-inner hero-top">
-      <div class="hero-kicker" id="h-eyebrow">PARIWISATA &amp; EKONOMI KREATIF · 2025</div>
-      <div class="hero-controls">
-        <button class="circle-arrow" id="slide-prev" aria-label="Slide sebelumnya">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        </button>
-        <button class="circle-arrow" id="slide-next" aria-label="Slide berikutnya">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
+    <div class="wrap hero-content">
+      <p class="eyebrow">REKAP INVESTASI INDONESIA</p>
+      <h1 id="project-title">ParekrafMind:<span>Smart Tourism Investment Intelligence for Creative Economy Growth</span></h1>
+      <p>Peta, tren, dan proyeksi investasi industri di 38 provinsi.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#wilayah">Jelajahi peta <span aria-hidden="true">&#8595;</span></a>
+        <a class="text-link" href="#ringkas">Lihat data investasi <span aria-hidden="true">&#8594;</span></a>
       </div>
-    </div>
-
-    <!-- Row 2: Monumental Kinetic Display Typography -->
-    <div class="hero-inner hero-stage">
-      <h1 class="hero-backdrop-type" id="hero-backdrop">
-        <span class="hero-line" id="h-line-1">PAREKRAF</span>
-        <span class="hero-line serif-mid" id="h-line-2">Investasi</span>
-        <span class="hero-line" id="h-line-3">NUSANTARA 2025</span>
-      </h1>
-
-      <div class="hero-dots" role="tablist" aria-label="Navigasi slide hero">
-        <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
-        <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
-        <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
-      </div>
-    </div>
-
-    <!-- Row 3: Bottom Tagline, CTA & Outlined Counter -->
-    <div class="hero-inner hero-bottom">
-      <p class="hero-tagline" id="h-tagline">Intelijen arus modal PMDN 38 provinsi berbasis <em>Apriori &amp; FP-Growth</em>.</p>
-      <div class="hero-cta-wrap">
-        <a href="#ringkasan" class="hero-cta-btn">
-          <span>Buka Dashboard</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-        </a>
-        <span class="hero-cta-line" aria-hidden="true"></span>
-      </div>
-      <span class="hero-counter" id="h-counter" aria-hidden="true">01</span>
     </div>
   </section>
-
-  <main>
-    <!-- ===================================================================
-         SECTION 2: RINGKASAN TELEMETRI & SEBARAN WILAYAH
-    =================================================================== -->
-    <section class="section" id="ringkasan">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">01 / RINGKASAN EKSEKUTIF</div>
-            <h2 class="section-title">Arus modal wisata &amp; <em>ekonomi kreatif</em>.</h2>
-          </div>
-          <div>
-            <p class="section-lead">
-              Ringkasan realisasi PMDN 38 provinsi tahun 2025 dan sebaran skala usaha.
-            </p>
-            <div class="exec-actions-bar">
-              <button type="button" class="btn-primary sm" id="btn-open-brief" title="Buka &amp; Cetak Executive Policy Brief">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                <span>Policy Brief (.PDF)</span>
-              </button>
-              <a href="#peta" class="btn-ghost sm" style="text-decoration:none;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
-                <span>Peta Spasial ↓</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <article class="card kpi-card reveal">
-            <div class="kpi-label"><span>Total Realisasi PMDN</span><span class="kpi-tag">2025</span></div>
-            <div class="kpi-value" data-count="52.76" data-prefix="Rp " data-suffix=" T" data-decimals="2">Rp 52,76 T</div>
-            <div class="kpi-foot">Akumulasi Q1 – Q4</div>
-          </article>
-          <article class="card kpi-card reveal delay-1">
-            <div class="kpi-label"><span>Cakupan Dataset</span><span class="kpi-tag">38 PROVINSI</span></div>
-            <div class="kpi-value" data-count="1471" data-decimals="0">1.471</div>
-            <div class="kpi-foot">134 DPP · 1.337 Non-DPP</div>
-          </article>
-          <article class="card kpi-card reveal delay-2">
-            <div class="kpi-label"><span>Frequent Itemset</span><span class="kpi-tag">MIN SUP 3%</span></div>
-            <div class="kpi-value" data-count="110" data-decimals="0">110</div>
-            <div class="kpi-foot">Identik 100%</div>
-          </article>
-          <article class="card kpi-card reveal delay-3">
-            <div class="kpi-label"><span>Aturan Asosiasi Valid</span><span class="kpi-tag">LIFT &gt; 1,0</span></div>
-            <div class="kpi-value" data-count="131" data-suffix=" + 11" data-decimals="0">131 + 11</div>
-            <div class="kpi-foot">131 Umum · 11 DPP</div>
-          </article>
-        </div>
-
-        <div class="charts-grid">
-          <div class="card reveal">
-            <div class="chart-header">
-              <div>
-                <h3 class="chart-title">Momentum per Triwulan</h3>
-                <p class="chart-sub">Puncak serapan pada Triwulan 2 (Rp 15,24 T).</p>
-              </div>
-              <span class="kpi-tag">TRILIUN RP</span>
-            </div>
-            <div class="q-chart" id="quarterly-chart"></div>
-          </div>
-
-          <div class="card reveal delay-1">
-            <div class="chart-header">
-              <div>
-                <h3 class="chart-title">Sebaran 6 Zona Kepulauan</h3>
-                <p class="chart-sub" id="zone-subtitle">Realisasi PMDN 2025 per zona wilayah.</p>
-              </div>
-              <div class="pill-switch" id="zone-mode-switch">
-                <button class="pill-btn active" data-mode="val">Total Rp</button>
-                <button class="pill-btn" data-mode="high">Skala Tinggi</button>
-                <button class="pill-btn" data-mode="zero">Investasi Nol</button>
-              </div>
-            </div>
-            <div class="zone-list" id="zone-chart"></div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="chart-header" style="margin-bottom: 6px;">
-            <div>
-              <h3 class="chart-title">Distribusi 4 Skala Investasi</h3>
-              <p class="chart-sub">Segmentasi skala modal pada 1.471 transaksi PMDN 2025.</p>
-            </div>
-          </div>
-
-          <div class="tier-bar" aria-label="Proporsi kategori investasi">
-            <div style="width: 13.2%; background: #26262c;" title="Investasi Nol: 194 (13,2%)"></div>
-            <div style="width: 32.5%; background: #52525c;" title="Investasi Rendah: 478 (32,5%)"></div>
-            <div style="width: 31.1%; background: #a1a1aa;" title="Investasi Sedang: 457 (31,1%)"></div>
-            <div style="width: 23.2%; background: #f4f4f5;" title="Investasi Tinggi: 342 (23,2%)"></div>
-          </div>
-
-          <div class="tier-grid">
-            <div class="tier-item">
-              <div class="tier-top">
-                <span class="tier-dot-wrap"><span class="swatch" style="background: #26262c; border: 1px solid rgba(255,255,255,0.35);"></span>Investasi Nol</span>
-                <span class="tier-pct">194 (13,2%)</span>
-              </div>
-              <div class="tier-range">Rp 0</div>
-              <div class="tier-note">Belum ada realisasi</div>
-            </div>
-            <div class="tier-item">
-              <div class="tier-top">
-                <span class="tier-dot-wrap"><span class="swatch" style="background: #52525c;"></span>Investasi Rendah</span>
-                <span class="tier-pct">478 (32,5%)</span>
-              </div>
-              <div class="tier-range">&le; Rp 500 Juta</div>
-              <div class="tier-note">UMKM Kriya &amp; Kuliner</div>
-            </div>
-            <div class="tier-item">
-              <div class="tier-top">
-                <span class="tier-dot-wrap"><span class="swatch" style="background: #a1a1aa;"></span>Investasi Sedang</span>
-                <span class="tier-pct">457 (31,1%)</span>
-              </div>
-              <div class="tier-range">Rp 500 Jt – 10 M</div>
-              <div class="tier-note">Usaha Menengah</div>
-            </div>
-            <div class="tier-item">
-              <div class="tier-top">
-                <span class="tier-dot-wrap"><span class="swatch" style="background: #f4f4f5;"></span>Investasi Tinggi</span>
-                <span class="tier-pct">342 (23,2%)</span>
-              </div>
-              <div class="tier-range">&gt; Rp 10 Miliar</div>
-              <div class="tier-note">Korporasi &amp; Resor</div>
-            </div>
-          </div>
-        </div>
+  <section class="overview"><div class="wrap" id="province-metrics"></div></section>
+  <section class="wrap area" id="wilayah">
+    <h2>Peta investasi Indonesia</h2>
+    <p>Pilih provinsi untuk membuka peta kabupaten dan kota.</p>
+    <div class="map-layout">
+      <div class="map-panel">
+        <div class="map-toolbar"><strong id="map-view">Indonesia</strong><button type="button" id="map-reset" hidden>Kembali ke peta Indonesia</button></div>
+        <svg id="invest-map" viewBox="0 0 1040 420" role="group" aria-label="Peta investasi Indonesia"></svg>
+        <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden><strong></strong><span></span><small>Realisasi sektor sekunder</small></div>
+        <p class="map-caption"><span aria-hidden="true"></span> Realisasi rendah hingga tinggi. Abu-abu menandai wilayah tanpa catatan.</p>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 2: PETA GEOSPASIAL INTERAKTIF PMDN 2025 (38 PROVINSI & 10 DPP)
-    =================================================================== -->
-    <section class="section geo-section" id="peta">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">02 / PETA GEOSPASIAL</div>
-            <h2 class="section-title">Sebaran <em>38 Provinsi &amp; 10 DPP</em>.</h2>
-          </div>
-          <p class="section-lead">
-            Klik provinsi atau pin kawasan untuk melihat telemetri PMDN 2025.
-          </p>
+      <aside class="region-story" aria-label="Profil investasi wilayah">
+        <label>Provinsi<select id="map-province"><option value="">Seluruh Indonesia</option></select></label>
+        <label id="district-control" hidden>Kabupaten atau kota<select id="map-region"><option value="">Seluruh provinsi</option></select></label>
+        <div id="region-story" aria-live="polite"><h3 id="region-name"></h3><p id="region-amount"></p><p id="region-share"></p></div>
+        <p class="credit" id="historical-location" hidden>Wilayah ini tercatat di provinsi pilihan pada data historis BKPM. Posisinya mengikuti batas administratif pada peta terkini.</p>
+        <h4>Industri terbesar</h4>
+        <ol id="region-industries"></ol>
+        <div class="region-links">
+          <a id="region-data" class="text-link arrow-link" href="#ringkas"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Lihat rincian wilayah</span></a>
+          <a id="region-opportunities" class="text-link arrow-link" href="#pola"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Cek sinyal peluang</span></a>
+          <a id="region-forecast" class="text-link arrow-link" href="#proyeksi"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Cek proyeksi wilayah</span></a>
         </div>
-
-        <div class="geo-toolbar reveal">
-          <div class="geo-tabs" id="map-mode-tabs" role="tablist" aria-label="Mode Tampilan Peta">
-            <button type="button" class="geo-tab-btn active" data-map-mode="all" role="tab" aria-selected="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-              <span>Choropleth PMDN</span>
-            </button>
-            <button type="button" class="geo-tab-btn" data-map-mode="dpp" role="tab" aria-selected="false">
-              <span class="geo-dot-beacon" style="width:6px; height:6px;"></span>
-              <span>10 Destinasi Prioritas (DPP)</span>
-            </button>
-            <button type="button" class="geo-tab-btn" data-map-mode="opp" role="tab" aria-selected="false">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              <span>Peluang Pertumbuhan Baru</span>
-            </button>
-          </div>
-
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="field-label" style="margin:0; font-size:11px;">Fokus Zona:</span>
-            <select class="select-input" id="map-zone-filter" style="width:auto; padding:6px 12px; font-size:11.5px;">
-              <option value="ALL">Seluruh Nusantara (6 Zona)</option>
-              <option value="Jawa">Pulau Jawa (Rp 31,08 T)</option>
-              <option value="Bali_Nusra">Bali &amp; Nusa Tenggara (Rp 11,99 T)</option>
-              <option value="Sumatera">Sumatera (Rp 6,39 T)</option>
-              <option value="Sulawesi">Sulawesi (Rp 1,46 T)</option>
-              <option value="Kalimantan">Kalimantan (Rp 1,15 T)</option>
-              <option value="Maluku_Papua">Maluku &amp; Papua (Rp 0,69 T)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="geo-grid-layout reveal">
-          <!-- Real Interactive GIS Map Card -->
-          <div class="geo-map-card">
-            <div class="real-gis-wrap">
-              <div class="gis-hud-overlay" aria-hidden="true">
-                <span class="gis-live-dot"></span>
-                <span>GIS NUSANTARA · 38 PROVINSI</span>
-              </div>
-              <div id="leaflet-map" class="real-gis-map" aria-label="Peta Geospasial Interaktif Indonesia"></div>
-            </div>
-
-            <!-- Map Legend -->
-            <div class="geo-legend-bar">
-              <div class="geo-legend-gradient">
-                <span>Intensitas PMDN: Rendah (&lt;Rp 0,1 T)</span>
-                <div class="geo-grad-track"></div>
-                <span>Tinggi (&gt;Rp 5 T)</span>
-              </div>
-              <div class="geo-legend-pin-hint">
-                <span class="geo-dot-beacon"></span>
-                <span>10 Kawasan Prioritas (DPP)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Regional Dossier HUD Card -->
-          <div class="geo-hud-card">
-            <div>
-              <div class="geo-hud-head">
-                <span class="kpi-tag" id="hud-tag">PULAU JAWA · DOMINAN NASIONAL</span>
-                <h3 class="geo-hud-title" id="hud-name">Pulau Jawa</h3>
-                <p class="chart-sub" id="hud-desc" style="margin-top:2px;">Episentrum realisasi investasi PMDN sektor pariwisata 2025.</p>
-              </div>
-
-              <div class="geo-hud-stats" style="margin-top: 14px;">
-                <div class="geo-hud-metric">
-                  <div class="geo-hud-metric-lbl">Total Realisasi</div>
-                  <div class="geo-hud-metric-val" id="hud-val">Rp 31,08 T</div>
-                </div>
-                <div class="geo-hud-metric">
-                  <div class="geo-hud-metric-lbl">Pangsa Nasional</div>
-                  <div class="geo-hud-metric-val" id="hud-pct">58,9%</div>
-                </div>
-                <div class="geo-hud-metric">
-                  <div class="geo-hud-metric-lbl">Volume Data</div>
-                  <div class="geo-hud-metric-val" id="hud-n">472 transaksi</div>
-                </div>
-                <div class="geo-hud-metric">
-                  <div class="geo-hud-metric-lbl">Skala Dominan</div>
-                  <div class="geo-hud-metric-val" id="hud-top">190 Skala Tinggi</div>
-                </div>
-              </div>
-
-              <div class="geo-hud-rule" id="hud-rule" style="margin-top: 14px;">
-                <strong>Pola Asosiasi:</strong> [Jawa, Triwulan 2] → [Investasi Tinggi] (Confidence 49,6%, Lift 2,13x). Menunjukkan momentum ekspansi korporasi di pertengahan tahun.
-              </div>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button type="button" class="btn-primary sm" id="hud-to-matchmaker" style="width:100%; justify-content:center;">
-                <span>Simulasi Kesiapan Wilayah Ini ↓</span>
-              </button>
-              <button type="button" class="btn-ghost sm" id="hud-open-detail" style="width:100%; justify-content:center;">
-                <span>Buka Detail Destinasi / Zona</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <section class="section" id="panduan">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">03 / SIMULASI MODAL</div>
-            <h2 class="section-title">Evaluasi <em>kesiapan daerah</em> &amp; sektor.</h2>
-          </div>
-          <p class="section-lead">
-            Simulasikan kesiapan wilayah berdasarkan provinsi, skala modal, subsektor kreatif, dan triwulan masuk.
-          </p>
-        </div>
-
-        <div class="matchmaker-card-grid reveal">
-          <!-- Parameter Input Panel -->
-          <div class="card">
-            <div class="chart-header" style="margin-bottom: 12px;">
-              <div>
-                <h3 class="chart-title">Parameter Investasi</h3>
-              </div>
-            </div>
-
-            <div class="form-stack">
-              <!-- Wilayah Target -->
-              <div>
-                <label class="field-label" for="adv-prov">Pilih Provinsi / Destinasi Target (38 Provinsi)</label>
-                <select class="select-input" id="adv-prov"></select>
-              </div>
-
-              <!-- Skala Modal Investasi (3 Chips) -->
-              <div>
-                <label class="field-label">Skala Modal yang Direncanakan</label>
-                <div class="match-scale-chips" id="match-scale-selector">
-                  <div class="match-scale-chip active" data-scale="Investasi_Rendah">
-                    <span class="match-chip-title">Mikro &lt; 500 Jt</span>
-                    <span class="match-chip-desc">Kriya, Kuliner, Tur Lokal</span>
-                  </div>
-                  <div class="match-scale-chip" data-scale="Investasi_Sedang">
-                    <span class="match-chip-title">Sedang 500 Jt–10 M</span>
-                    <span class="match-chip-desc">Homestay, Kafe, Phinisi</span>
-                  </div>
-                  <div class="match-scale-chip" data-scale="Investasi_Tinggi">
-                    <span class="match-chip-title">Tinggi &gt; 10 Miliar</span>
-                    <span class="match-chip-desc">Resort, Hotel Bintang, Atraksi</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Subsektor Ekonomi Kreatif -->
-              <div>
-                <label class="field-label">Subsektor Pariwisata &amp; Ekonomi Kreatif</label>
-                <div class="match-sectors-wrap" id="match-sector-selector">
-                  <button type="button" class="match-sector-btn active" data-sector="kuliner">
-                    <span>Kuliner Pesisir &amp; Tradisi</span>
-                  </button>
-                  <button type="button" class="match-sector-btn" data-sector="kriya">
-                    <span>Kriya, Batik &amp; Tenun</span>
-                  </button>
-                  <button type="button" class="match-sector-btn" data-sector="akomodasi">
-                    <span>Homestay &amp; Eco-Resort</span>
-                  </button>
-                  <button type="button" class="match-sector-btn" data-sector="bahari">
-                    <span>Wisata Bahari &amp; Phinisi</span>
-                  </button>
-                  <button type="button" class="match-sector-btn" data-sector="event">
-                    <span>Seni Pertunjukan &amp; Budaya</span>
-                  </button>
-                  <button type="button" class="match-sector-btn" data-sector="digital">
-                    <span>Aplikasi &amp; Media Kreatif</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Triwulan Target Masuk -->
-              <div>
-                <label class="field-label">Rencana Triwulan Masuk (Timing Momentum)</label>
-                <div class="match-q-segments" id="match-q-selector">
-                  <div class="match-q-btn" data-q="1">
-                    <span class="q-lbl">Triwulan 1</span>
-                    <span class="q-note">Inisiasi</span>
-                  </div>
-                  <div class="match-q-btn active" data-q="2">
-                    <span class="q-lbl">Triwulan 2</span>
-                    <span class="q-note">Puncak Modal</span>
-                  </div>
-                  <div class="match-q-btn" data-q="3">
-                    <span class="q-lbl">Triwulan 3</span>
-                    <span class="q-note">Musim Libur</span>
-                  </div>
-                  <div class="match-q-btn" data-q="4">
-                    <span class="q-lbl">Triwulan 4</span>
-                    <span class="q-note">Penutupan</span>
-                  </div>
-                </div>
-              </div>
-
-              <div style="padding-top: 4px;">
-                <button type="button" class="btn-ghost" id="adv-export" style="width: 100%; justify-content: center;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>Unduh Rekam Data Wilayah Terpilih (.CSV)</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Prescriptive Output Panel -->
-          <div class="match-output-card">
-            <div>
-              <div class="chart-header" style="margin-bottom: 16px;">
-                <div>
-                  <h3 class="chart-title" id="adv-title">Evaluasi Kesiapan Investasi</h3>
-                  <p class="chart-sub" id="adv-sub">Korelasi PMDN 2025 dengan kaidah asosiasi wilayah &amp; musim.</p>
-                </div>
-                <span class="kpi-tag" id="adv-dpp-tag">STATUS WILAYAH</span>
-              </div>
-
-              <!-- Gauge & Score Summary -->
-              <div class="match-gauge-box">
-                <div class="match-gauge-circle">
-                  <svg viewBox="0 0 100 100">
-                    <circle class="gauge-bg" cx="50" cy="50" r="38"/>
-                    <circle class="gauge-progress" id="match-gauge-circle" cx="50" cy="50" r="38"/>
-                  </svg>
-                  <div class="gauge-number">
-                    <span id="match-score-num">87</span>
-                    <span class="gauge-label">SKOR / 100</span>
-                  </div>
-                </div>
-                <div style="flex:1;">
-                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="match-risk-badge risk-blue-ocean" id="match-risk-tag">POTENSI TINGGI: RUANG MODAL IDEAL</span>
-                  </div>
-                  <div style="font-size:12px; color:var(--ink-2); line-height:1.5;" id="match-score-summary">
-                    Kombinasi modal dan subsektor ini memiliki keselarasan tinggi dengan tren penyerapan modal PMDN 2025 di wilayah terpilih.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Key Regional Telemetry -->
-              <div class="sim-stats-row" style="margin-top: 14px;">
-                <div class="sim-mini">
-                  <div class="sim-mini-lbl">Realisasi 2025</div>
-                  <div class="sim-mini-val" id="adv-total-rp">Rp 0</div>
-                </div>
-                <div class="sim-mini">
-                  <div class="sim-mini-lbl">Triwulan Puncak</div>
-                  <div class="sim-mini-val" id="adv-peak-q">Q2</div>
-                </div>
-                <div class="sim-mini">
-                  <div class="sim-mini-lbl">Cakupan Daerah</div>
-                  <div class="sim-mini-val" id="adv-kab-count">0 daerah</div>
-                </div>
-              </div>
-
-              <!-- Data Mining Rule Verification Box -->
-              <div style="margin-top: 14px;">
-                <div class="field-label" style="margin-bottom:6px;">Validasi Kaidah Aturan Asosiasi (Apriori &amp; FP-Growth)</div>
-                <div class="sim-insight" id="match-matched-rule" style="margin:0;">
-                  Memuat kaidah asosiasi terkait...
-                </div>
-              </div>
-
-              <!-- 3 Strategic Prescriptive Directives -->
-              <div style="margin-top: 16px;">
-                <div class="field-label" style="margin-bottom:8px;">3 Rekomendasi Langkah Aksi Taktis</div>
-                <ul class="match-prescriptive-list" id="match-directives-list">
-                  <li class="match-prescriptive-item">
-                    <span class="match-prescriptive-num">1</span>
-                    <span id="match-dir-1">Mitigasi Musim: Selaraskan belanja modal sebelum kuartal puncak untuk memaksimalkan ROI.</span>
-                  </li>
-                  <li class="match-prescriptive-item">
-                    <span class="match-prescriptive-num">2</span>
-                    <span id="match-dir-2">Sinergi Rantai Pasok: Bangun kemitraan dengan UMKM sentra kriya dan kuliner setempat.</span>
-                  </li>
-                  <li class="match-prescriptive-item">
-                    <span class="match-prescriptive-num">3</span>
-                    <span id="match-dir-3">Akses Fasilitas: Ajukan insentif pajak daerah dan kemudahan perizinan terpadu (OSS).</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Regional Active & Emerging Hubs -->
-            <div class="advisor-cols" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
-              <div class="advisor-box">
-                <div class="advisor-box-title">
-                  <span>Pusat Terbukti (Modal Tertinggi)</span>
-                  <span style="color: var(--ink);">AKTIF</span>
-                </div>
-                <ul class="advisor-list" id="adv-top-kabs"></ul>
-              </div>
-              <div class="advisor-box">
-                <div class="advisor-box-title">
-                  <span>Peluang Perintis (Realisasi Nol/Rendah)</span>
-                  <span>RUANG TUMBUH</span>
-                </div>
-                <ul class="advisor-list" id="adv-opp-kabs"></ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 3: LIVE SIMULATOR & ASSOCIATION RULES EXPLORER
-    =================================================================== -->
-    <section class="section" id="asosiasi">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">04 / POLA ASOSIASI</div>
-            <h2 class="section-title">Eksplorasi <em>aturan asosiasi</em> investasi.</h2>
-          </div>
-          <p class="section-lead">
-            Saring 131 aturan umum dan 11 aturan DPP berdasarkan Lift Ratio &amp; Confidence.
-          </p>
-        </div>
-
-        <div class="sim-grid reveal">
-          <div class="card">
-            <h3 class="chart-title">Simulator Keterkaitan</h3>
-
-            <div class="form-stack">
-              <div>
-                <label class="field-label" for="sim-zone">Zona Kepulauan</label>
-                <select class="select-input" id="sim-zone">
-                  <option value="Jawa" selected>Pulau Jawa</option>
-                  <option value="Bali_Nusra">Bali &amp; Nusa Tenggara</option>
-                  <option value="Sumatera">Sumatera</option>
-                  <option value="Sulawesi">Sulawesi</option>
-                  <option value="Kalimantan">Kalimantan</option>
-                  <option value="Maluku_Papua">Maluku &amp; Papua</option>
-                  <option value="ALL">Semua Zona Kepulauan</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="sim-quarter">Periode Triwulan</label>
-                <select class="select-input" id="sim-quarter">
-                  <option value="Triwulan_2" selected>Triwulan 2 (Apr – Jun)</option>
-                  <option value="Triwulan_1">Triwulan 1 (Jan – Mar)</option>
-                  <option value="Triwulan_3">Triwulan 3 (Jul – Sep)</option>
-                  <option value="Triwulan_4">Triwulan 4 (Okt – Des)</option>
-                  <option value="ALL">Semua Triwulan</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="sim-status">Status Destinasi Prioritas</label>
-                <select class="select-input" id="sim-status">
-                  <option value="ALL" selected>Semua Status (DPP &amp; Non-DPP)</option>
-                  <option value="Non_DPP">Non-DPP</option>
-                  <option value="Kawasan_Prioritas_DPP">Kawasan Prioritas (DPP)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="chart-header" style="margin-bottom: 14px;">
-              <div>
-                <h3 class="chart-title">Hasil Pemetaan Pola</h3>
-                <p class="chart-sub" id="sim-context-label">Filter aktif: Pulau Jawa · Triwulan 2</p>
-              </div>
-              <span class="kpi-tag" id="sim-match-count">0 ATURAN COCOK</span>
-            </div>
-
-            <div class="sim-stats-row">
-              <div class="sim-mini">
-                <div class="sim-mini-lbl">Total Realisasi Irisan</div>
-                <div class="sim-mini-val" id="sim-total-rp">Rp 0</div>
-              </div>
-              <div class="sim-mini">
-                <div class="sim-mini-lbl">Proporsi Investasi Tinggi</div>
-                <div class="sim-mini-val" id="sim-high-pct">0%</div>
-              </div>
-              <div class="sim-mini">
-                <div class="sim-mini-lbl">Proporsi Investasi Nol</div>
-                <div class="sim-mini-val" style="color: var(--ink-2);" id="sim-zero-pct">0%</div>
-              </div>
-            </div>
-
-            <div class="sim-rules-box" id="sim-rules-list"></div>
-            <div class="sim-insight" id="sim-insight-text"></div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="toolbar">
-            <div class="pill-switch" id="rule-set-switch">
-              <button class="pill-btn active" data-set="general">Aturan Umum (131)</button>
-              <button class="pill-btn" data-set="dpp">Subset DPP (11)</button>
-            </div>
-            <div class="toolbar-filters">
-              <input type="text" class="text-input" id="rule-search" placeholder="Cari item (misal: Jawa, Lombok, Nol)...">
-              <select class="select-input" id="rule-lift-min">
-                <option value="1.0">Semua Lift &gt; 1,0</option>
-                <option value="1.4">Lift ≥ 1,4 (Sedang-Kuat)</option>
-                <option value="1.75">Lift ≥ 1,75 (Sangat Kuat)</option>
-              </select>
-              <select class="select-input" id="rule-sort">
-                <option value="lift">Urut: Lift Tertinggi</option>
-                <option value="confidence">Urut: Confidence Tertinggi</option>
-                <option value="support">Urut: Support Tertinggi</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-mobile-hint" aria-hidden="true">← Geser tabel ke samping untuk melihat detail metrik →</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width: 48px;">No</th>
-                  <th>Aturan Asosiasi (IF → THEN)</th>
-                  <th style="text-align: right;">Support</th>
-                  <th style="text-align: right;">Confidence</th>
-                  <th style="text-align: center;">Lift Ratio</th>
-                </tr>
-              </thead>
-              <tbody id="rules-tbody"></tbody>
-            </table>
-          </div>
-
-          <div class="rule-detail-banner">
-            <span id="rule-detail-text">Klik baris aturan pada tabel untuk melihat interpretasi bisnisnya.</span>
-          </div>
-
-          <div class="pagination">
-            <span class="page-info" id="rules-page-info">Menampilkan 1–10 dari 131 aturan</span>
-            <div class="page-btns">
-              <button class="page-btn" id="rules-prev">Sebelumnya</button>
-              <button class="page-btn" id="rules-next">Berikutnya</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 4: 10 DESTINASI PARIWISATA PRIORITAS (DPP)
-    =================================================================== -->
-    <section class="section" id="dpp">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">05 / KAWASAN PRIORITAS</div>
-            <h2 class="section-title">10 Destinasi Pariwisata <em>Prioritas</em>.</h2>
-          </div>
-          <p class="section-lead">
-            Klik kartu destinasi untuk melihat profil triwulan dan rincian kabupaten penyangga.
-          </p>
-        </div>
-
-        <div class="dpp-split-banner reveal">
-          <div class="card dpp-summary-card">
-            <div>
-              <span class="kpi-tag">KAWASAN DPP (10 DESTINASI)</span>
-              <div class="dpp-summary-big">Rp 7,74 T</div>
-              <div class="chart-sub">134 transaksi (9,1% jumlah data · 14,7% nilai nasional)</div>
-            </div>
-            <div class="mono-num" style="text-align: right; color: var(--ink-2);">
-              Rata-rata<br><strong style="color: var(--ink); font-size: 15px;">Rp 57,7 M</strong> / data
-            </div>
-          </div>
-          <div class="card dpp-summary-card">
-            <div>
-              <span class="kpi-tag">KAWASAN NON-DPP</span>
-              <div class="dpp-summary-big">Rp 45,02 T</div>
-              <div class="chart-sub">1.337 transaksi (90,9% jumlah data · 85,3% nilai nasional)</div>
-            </div>
-            <div class="mono-num" style="text-align: right; color: var(--ink-2);">
-              Rata-rata<br><strong style="color: var(--ink); font-size: 15px;">Rp 33,7 M</strong> / data
-            </div>
-          </div>
-        </div>
-
-        <div class="dpp-mobile-bar" id="dpp-mobile-bar" aria-label="Navigasi geser destinasi prioritas">
-          <div class="dpp-swipe-hint">
-            <span class="pulse-indicator" aria-hidden="true"></span>
-            <span>Geser kartu ke samping</span>
-            <span class="dpp-counter-badge" id="dpp-carousel-counter">1 / 10</span>
-          </div>
-          <div class="dpp-nav-arrows">
-            <button class="circle-arrow sm" id="dpp-swipe-prev" aria-label="Destinasi sebelumnya">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-            </button>
-            <button class="circle-arrow sm" id="dpp-swipe-next" aria-label="Destinasi berikutnya">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="dpp-grid" id="dpp-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 5: KOMPARASI APRIORI VS FP-GROWTH
-    =================================================================== -->
-    <section class="section" id="komparasi">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">06 / BENCHMARK ALGORITMA</div>
-            <h2 class="section-title">Performa <em>Apriori vs FP-Growth</em>.</h2>
-          </div>
-          <p class="section-lead">
-            Hasil 5 iterasi uji pada matriks biner 1.471 × 16 (min_support 3%).
-          </p>
-        </div>
-
-        <div class="bench-layout reveal">
-          <div class="card">
-            <h3 class="chart-title">Latensi Komputasi</h3>
-            <p class="chart-sub">Rata-rata waktu eksekusi 5 iterasi.</p>
-
-            <div class="bench-meter-group">
-              <div>
-                <div class="bench-item-head">
-                  <span class="bench-algo">Algoritma Apriori</span>
-                  <span class="bench-ms">2,659 ms</span>
-                </div>
-                <div class="bench-track">
-                  <div class="bench-fill ap" style="width: 41%;"></div>
-                </div>
-              </div>
-              <div>
-                <div class="bench-item-head">
-                  <span class="bench-algo">Algoritma FP-Growth</span>
-                  <span class="bench-ms" style="color: var(--ink-2);">6,492 ms</span>
-                </div>
-                <div class="bench-track">
-                  <div class="bench-fill fp" style="width: 100%;"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="sim-insight">
-              Kedua algoritma mengekstraksi <strong>110 frequent itemset identik (100%)</strong>. Pada 16 atribut biner padat, vektorisasi Apriori lebih cepat karena bebas overhead konstruksi pohon memori FP-Tree.
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 class="chart-title" style="margin-bottom: 14px;">Matriks Perbandingan Algoritma</h3>
-            <div class="table-wrap">
-              <table style="min-width: 500px;">
-                <thead>
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Apriori</th>
-                    <th>FP-Growth</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Pendekatan</strong></td>
-                    <td>Level-wise (Breadth-First)</td>
-                    <td>Divide-and-Conquer (FP-Tree)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Kandidat Itemset</strong></td>
-                    <td>Membentuk kandidat Ck</td>
-                    <td>Tanpa kandidat eksplisit</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Pemindaian Data</strong></td>
-                    <td>Berulang sesuai panjang k</td>
-                    <td>Tepat 2 kali pemindaian</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Frequent Itemset</strong></td>
-                    <td class="mono-num">110 itemset</td>
-                    <td class="mono-num">110 itemset (100% Identik)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Waktu Rata-rata (5×)</strong></td>
-                    <td class="mono-num"><strong>2,659 ms</strong></td>
-                    <td class="mono-num">6,492 ms</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Skalabilitas Sparse</strong></td>
-                    <td>Melambat pada item masif</td>
-                    <td>Stabil pada item berjumlah besar</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 6: DATASET 2025 EXPLORER (FULL 1.471 RECORDS)
-    =================================================================== -->
-    <section class="section" id="dataset">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">07 / DATA EXPLORER</div>
-            <h2 class="section-title">Dataset <em>1.471 Transaksi</em> PMDN.</h2>
-          </div>
-          <p class="section-lead">
-            Telusuri, saring, dan ekspor 1.471 transaksi PMDN 2025 (.CSV).
-          </p>
-        </div>
-
-        <div class="card reveal">
-          <div class="toolbar">
-            <input type="text" class="text-input ds-search-input" id="ds-search" placeholder="Cari provinsi, kabupaten/kota, atau nama DPP...">
-            <div class="toolbar-filters">
-              <select class="select-input" id="ds-zone">
-                <option value="ALL">Semua Zona</option>
-                <option value="Jawa">Pulau Jawa</option>
-                <option value="Bali_Nusra">Bali &amp; Nusra</option>
-                <option value="Sumatera">Sumatera</option>
-                <option value="Sulawesi">Sulawesi</option>
-                <option value="Kalimantan">Kalimantan</option>
-                <option value="Maluku_Papua">Maluku &amp; Papua</option>
-              </select>
-              <select class="select-input" id="ds-cat">
-                <option value="ALL">Semua Kategori</option>
-                <option value="Investasi_Tinggi">Investasi Tinggi (&gt;10 M)</option>
-                <option value="Investasi_Sedang">Investasi Sedang</option>
-                <option value="Investasi_Rendah">Investasi Rendah</option>
-                <option value="Investasi_Nol">Investasi Nol</option>
-              </select>
-              <select class="select-input" id="ds-sort">
-                <option value="val_desc">Nilai Tertinggi</option>
-                <option value="val_asc">Nilai Terendah</option>
-                <option value="q_asc">Urut Triwulan</option>
-              </select>
-              <button type="button" class="btn-ghost" id="ds-export" title="Unduh data yang sedang ditampilkan sebagai file CSV">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Unduh CSV</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="table-mobile-hint" aria-hidden="true">← Geser tabel ke samping untuk melihat detail metrik →</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Triwulan</th>
-                  <th>Provinsi</th>
-                  <th>Kabupaten / Kota</th>
-                  <th>Kawasan DPP</th>
-                  <th>Kategori</th>
-                  <th style="text-align: right;">Investasi (Rp Juta)</th>
-                </tr>
-              </thead>
-              <tbody id="ds-tbody"></tbody>
-            </table>
-          </div>
-
-          <div class="pagination">
-            <span class="page-info" id="ds-page-info">Menampilkan 1–12 dari 1.471 data</span>
-            <div class="page-btns">
-              <button class="page-btn" id="ds-prev">Sebelumnya</button>
-              <button class="page-btn" id="ds-next">Berikutnya</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Detail Modal for 10 DPP -->
-  <div class="modal-overlay" id="dpp-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-dpp-title">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <span class="kpi-tag" id="modal-dpp-prov">PROVINSI</span>
-          <h3 class="chart-title" id="modal-dpp-title" style="font-size: clamp(20px, 2.5vw, 26px); margin-top: 8px;">Destinasi Prioritas</h3>
-          <p class="chart-sub" id="modal-dpp-sector">Sentra ekonomi kreatif &amp; pariwisata</p>
-        </div>
-        <button class="modal-close" id="modal-dpp-close" aria-label="Tutup detail destinasi">&times;</button>
-      </div>
-
-      <div class="sim-stats-row">
-        <div class="sim-mini">
-          <div class="sim-mini-lbl">Total Realisasi 2025</div>
-          <div class="sim-mini-val" id="modal-dpp-total">Rp 0</div>
-        </div>
-        <div class="sim-mini">
-          <div class="sim-mini-lbl">Jumlah Pelaporan</div>
-          <div class="sim-mini-val" id="modal-dpp-count">0 data</div>
-        </div>
-        <div class="sim-mini">
-          <div class="sim-mini-lbl">Musim Puncak</div>
-          <div class="sim-mini-val" id="modal-dpp-peak">Q2</div>
-        </div>
-      </div>
-
-      <div class="modal-q-strip" id="modal-dpp-quarters"></div>
-      <div class="sim-insight" id="modal-dpp-rule" style="margin-bottom: 16px;"></div>
-
-      <div class="toolbar" style="margin-bottom: 10px;">
-        <span class="field-label" style="margin: 0;">Rincian Kabupaten / Kota Penyangga</span>
-        <button type="button" class="btn-ghost" id="modal-dpp-export" style="height: 34px; padding: 0 12px; font-size: 11.5px;">Unduh CSV Destinasi</button>
-      </div>
-
-      <div class="table-wrap" style="max-height: 240px; overflow-y: auto;">
-        <table style="min-width: 460px;">
-          <thead>
-            <tr>
-              <th>Triwulan</th>
-              <th>Kabupaten / Kota</th>
-              <th>Kategori</th>
-              <th style="text-align: right;">Investasi (Rp Juta)</th>
-            </tr>
-          </thead>
-          <tbody id="modal-dpp-tbody"></tbody>
-        </table>
-      </div>
+      </aside>
     </div>
+    <p class="credit">Batas administratif disederhanakan dari <a href="https://www.openstreetmap.org/copyright">OpenStreetMap (ODbL)</a> melalui <a href="https://github.com/ahsa29/kpu-osm-boundaries-2026">KPU OSM Boundaries</a>. Beberapa catatan historis mengikuti provinsi pelaporan BKPM dan tersedia melalui daftar wilayah.</p>
+  </section>
+  <div class="data-band"><section class="wrap area" id="ringkas">
+    <h2>Data realisasi investasi</h2>
+    <p>BKPM · Sektor sekunder · TW III 2023–TW III 2026</p>
+<p id="data-scope" class="credit"></p>
+<form id="filters">
+<label>Tahun<select id="year"><option value="">Semua tahun</option><option value="2023">2023 · III–IV</option><option>2024</option><option>2025</option><option value="2026">2026 · I–III</option></select></label>
+<label>Triwulan<select id="quarter"><option value="">Semua</option></select></label>
+<label>Provinsi<select id="province"><option value="">Seluruh Indonesia</option></select></label>
+<label>Kabupaten atau kota<select id="region"><option value="">Semua daerah</option></select></label>
+<label>Industri<select id="sector"><option value="">Semua industri</option></select></label>
+<label>Modal<select id="capital"><option value="">Semua</option><option>PMDN</option><option>PMA</option></select></label>
+<button type="reset">Atur ulang</button>
+</form>
+<div id="metrics" aria-live="polite"></div>
+<div class="grid">
+<section class="trend-card">
+<div class="row trend-heading"><h2>Tren investasi</h2>
+<div class="chart-modes" role="group" aria-label="Seri grafik">
+  <button type="button" data-series="total" aria-pressed="true">Total</button>
+  <button type="button" data-series="local" aria-pressed="false">PMDN</button>
+  <button type="button" data-series="foreign" aria-pressed="false">PMA</button>
+</div></div>
+<p class="mobile-scroll-hint">Geser grafik untuk melihat triwulan lainnya.</p>
+<div class="chart-scroll" role="region" tabindex="0" aria-label="Grafik investasi per triwulan"><div id="chart"></div></div>
+<div id="hint" aria-live="polite"></div></section>
+<section><div class="row"><h2>Peringkat</h2><select aria-label="Kelompok peringkat" id="group"><option value="wilayah">Wilayah</option><option value="industri">Industri</option></select></div>
+<p>Pangsa investasi sesuai filter</p><div id="ranking"></div></section>
+</div>
+<details id="detail"><summary>Rincian investasi</summary><div class="row detail-tools"><button id="download" type="button" disabled>Unduh CSV &#8595;</button><input type="search" placeholder="Cari KBLI, negara, wilayah…" aria-label="Cari baris" id="search"></div>
+<p id="count"></p><p class="mobile-scroll-hint">Geser tabel untuk melihat semua kolom.</p><div class="scroll" role="region" tabindex="0" aria-label="Tabel rincian investasi"><table><thead><tr><th>Periode</th><th>Provinsi</th><th>Kabupaten/kota</th><th>Industri</th><th>Modal</th><th>Realisasi (Rp)</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="row pager"><button id="prev">← Sebelumnya</button><span id="page"></span><button id="next">Berikutnya →</button></div></section>
+</section></div>
+<section class="wrap area" id="proyeksi">
+  <h2>Proyeksi investasi wilayah</h2>
+  <p>Estimasi 1–3 tahun setelah triwulan terakhir dalam dataset.</p>
+  <form id="forecast-form">
+    <label>Provinsi<select id="forecast-province"><option value="">Seluruh Indonesia</option></select></label>
+    <label>Kabupaten atau kota<select id="forecast-district"><option value="">Seluruh provinsi</option></select></label>
+    <label>Horizon proyeksi<select id="forecast-years"><option value="1">1 tahun</option><option value="2">2 tahun</option><option value="3">3 tahun</option></select></label>
+    <button type="submit">Hitung proyeksi</button>
+  </form>
+  <div id="forecast-result" aria-live="polite"></div>
+  <details class="forecast-method"><summary>Metode dan batas proyeksi</summary>
+    <p>Sistem membandingkan metode naif musiman dengan metode musiman yang menambahkan rata-rata perubahan nilai dari triwulan yang sama setahun sebelumnya. Setiap model diuji pada beberapa titik waktu dengan pelatihan dari triwulan terdahulu dan target total empat triwulan berikutnya. Model dengan rata-rata selisih absolut terkecil dipakai.</p>
+    <p>Proyeksi dimulai setelah catatan terakhir dan membutuhkan minimal 12 triwulan berturut-turut hingga periode terbaru dataset. Uji historis mengukur horizon satu tahun. Hasil tahun kedua dan ketiga adalah ekstrapolasi. Proyeksi mengikuti riwayat BKPM dan belum memasukkan perubahan kebijakan, proyek baru, atau inflasi.</p>
+    <p><a class="text-link" href="https://otexts.com/fpp3/tscv.html">Rujukan metode deret waktu</a></p>
+  </details>
+</section>
+<section class="wrap area" id="pola">
+  <h2>Sinyal peluang investasi</h2>
+  <p>Temukan industri yang secara historis mencatat investasi bersamaan.</p>
+  <div class="opportunity-filters">
+    <label>Cakupan analisis<select id="rule-province"><option value="Indonesia">Seluruh Indonesia</option></select></label>
+    <label>Industri acuan<select id="rule-industry"></select></label>
   </div>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <p id="note" role="status"></p>
+  <div id="opportunity-results" class="opportunity-results"></div>
+  <details><summary>Cara membaca sinyal</summary>
+    <p>Apriori dan FP-Growth mencari industri yang sama-sama mencatat investasi positif di kabupaten/kota dan triwulan yang sama. Analisis mencakup seluruh periode data.</p>
+    <p><strong>Confidence</strong> adalah frekuensi industri terkait saat industri acuan aktif. <strong>Support</strong> adalah frekuensi keduanya aktif di seluruh observasi. <strong>Lift</strong> membandingkan confidence dengan frekuensi dasar industri terkait. Hasil disaring pada support ≥ 10%, confidence ≥ 60%, dan lift &gt; 1, lalu diurutkan berdasarkan lift.</p>
+    <p>Angka ini menggambarkan pola historis pada periode yang sama. Prediksi investasi pada triwulan mendatang atau estimasi keuntungan membutuhkan analisis tambahan.</p>
+  </details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-content">
       <div>
-        <div class="footer-title">Parekraf<span style="font-family:'Instrument Serif',serif; font-style:italic; color:var(--ink-2); font-weight:400;">Mind</span></div>
-        <p class="footer-sub">
-          Smart Tourism Investment Intelligence for Creative Economy Growth · PMDN Sektor Pariwisata 2025.
-        </p>
+        <a class="brand" href="#atas"><img src="logo-lampungmind.png" width="38" height="38" alt="">ParekrafMind</a>
       </div>
-      <div class="footer-meta">
-        <div><strong>Tema:</strong> Creative Industry · Data Mining 2</div>
-        <div><strong>Kelompok:</strong> Dharma Mudita · Arga Bayu Ramadhan · Yolla Fiorenza</div>
-        <div>FTIK Universitas Teknokrat Indonesia · 2026</div>
+      <div>
+        <h2>Jelajahi Indonesia</h2>
+        <ul class="footer-nav">
+          <li><a class="arrow-link" href="#wilayah"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Peta wilayah</span></a></li>
+          <li><a class="arrow-link" href="#ringkas"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Realisasi investasi</span></a></li>
+          <li><a class="arrow-link" href="#proyeksi"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Proyeksi investasi</span></a></li>
+          <li><a class="arrow-link" href="#pola"><span class="link-arrow" aria-hidden="true">&#8594;</span><span class="link-label">Sinyal peluang</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sumber</h2>
+        <ul><li><a class="arrow-link" href="https://data.bkpm.go.id/dataset"><span class="link-arrow" aria-hidden="true">&#8599;</span><span class="link-label">Satu Data BKPM</span></a></li>
+        <li><a class="arrow-link" href="https://github.com/ahsa29/kpu-osm-boundaries-2026"><span class="link-arrow" aria-hidden="true">&#8599;</span><span class="link-label">Batas wilayah</span></a></li></ul>
       </div>
     </div>
-  </footer>
-
-  <!-- Floating Thumb-Friendly Mobile Bottom Dock -->
-  <nav class="mobile-bottom-dock" id="mobile-dock" aria-label="Navigasi Cepat Mobile">
-    <a href="#ringkasan" class="dock-btn" data-target="ringkasan" aria-label="Ringkasan">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-      <span>Ringkasan</span>
-    </a>
-    <a href="#peta" class="dock-btn" data-target="peta" aria-label="Peta Spasial">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-      <span>Peta</span>
-    </a>
-    <a href="#panduan" class="dock-btn" data-target="panduan" aria-label="Simulasi Modal">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-      <span>Simulasi</span>
-    </a>
-    <a href="#asosiasi" class="dock-btn" data-target="asosiasi" aria-label="Asosiasi">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <span>Asosiasi</span>
-    </a>
-    <a href="#dpp" class="dock-btn" data-target="dpp" aria-label="DPP">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span>DPP</span>
-    </a>
-    <button class="dock-btn" id="dock-menu-toggle" aria-label="Buka Semua Menu">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      <span>Menu</span>
-    </button>
-  </nav>
-
-  <!-- =====================================================================
-       EXECUTIVE POLICY BRIEF MODAL & PUBLICATION DOCUMENT
-  ===================================================================== -->
-  <div class="brief-overlay" id="brief-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="brief-doc-title">
-    <div class="brief-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <span class="kpi-tag">RINGKASAN EKSEKUTIF KEBIJAKAN · PMDN 2025</span>
-          <h3 class="chart-title" style="margin-top:6px; font-size:20px;">Executive Policy Brief PMDN 2025</h3>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" class="btn-primary sm" id="btn-print-brief">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Cetak / Simpan PDF</span>
-          </button>
-          <button type="button" class="modal-close" id="btn-close-brief" aria-label="Tutup Policy Brief">&times;</button>
-        </div>
+    <div class="footer-bottom">
+      <div>
+        <p>Data Mining 2 &middot; Universitas Teknokrat Indonesia</p>
+        <p>Foto Krui oleh <a href="https://commons.wikimedia.org/wiki/File:Pesona_Bukit_Barisan_Selatan_dari_Hamparan_Pantai_Krui.jpg">Hutanrimba366</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Foto diperkecil dan dipotong untuk tampilan.</p>
       </div>
-
-      <!-- Printable Paper Component -->
-      <div class="brief-paper" id="brief-paper">
-        <div class="brief-paper-head">
-          <div>
-            <div style="font-size:11px; font-weight:700; color:#71717a; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">
-              FTIK Universitas Teknokrat Indonesia · Riset Data Mining 2
-            </div>
-            <h1 class="brief-paper-title" id="brief-doc-title">Executive Policy Brief: Telemetri PMDN &amp; Asosiasi Pariwisata 2025</h1>
-            <p class="brief-paper-sub">Analisis Kebijakan Pemerataan Investasi Sektor Pariwisata &amp; Ekonomi Kreatif</p>
-          </div>
-          <div style="text-align:right; font-size:10px; color:#71717a; line-height:1.4;">
-            <div><strong>Kode Dokumen:</strong> PKM/DM2/2026-01</div>
-            <div><strong>Cakupan Data:</strong> Q1 – Q4 2025 (38 Provinsi)</div>
-            <div><strong>Metodologi:</strong> Apriori &amp; FP-Growth</div>
-          </div>
-        </div>
-
-        <div class="brief-meta-strip">
-          <div class="brief-meta-item">
-            <span>Total Realisasi PMDN</span>
-            <strong>Rp 52,76 Triliun</strong>
-          </div>
-          <div class="brief-meta-item">
-            <span>Sampel Dataset</span>
-            <strong>1.471 Transaksi</strong>
-          </div>
-          <div class="brief-meta-item">
-            <span>Frequent Itemset</span>
-            <strong>110 Itemset (Identik)</strong>
-          </div>
-          <div class="brief-meta-item">
-            <span>Aturan Asosiasi Valid</span>
-            <strong>131 Umum + 11 DPP</strong>
-          </div>
-        </div>
-
-        <div class="brief-section-title">1. Ringkasan Eksekutif &amp; Temuan Makro</div>
-        <p>
-          Sepanjang tahun 2025, realisasi Penanaman Modal Dalam Negeri (PMDN) sektor pariwisata mencapai <strong>Rp 52,76 Triliun</strong> melalui 1.471 transaksi dari 38 provinsi Indonesia. Analisis data menunjukkan pola musiman yang tegas dengan puncak penyerapan modal pada <strong>Triwulan 2 (Rp 15,24 Triliun / 28,9%)</strong> dan Triwulan 3 (Rp 14,78 Triliun).
-        </p>
-
-        <div class="brief-section-title">2. Disparitas Wilayah &amp; Kinerja 10 Kawasan DPP</div>
-        <p>
-          Konsentrasi investasi nasional masih didominasi kawasan Pulau Jawa dan Bali-Nusa Tenggara:
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Zona Kepulauan</th>
-              <th>Realisasi PMDN (Rp)</th>
-              <th>Pangsa (%)</th>
-              <th>Skala Dominan</th>
-              <th>Profil Ekosistem</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Pulau Jawa</strong></td>
-              <td>Rp 31,08 Triliun</td>
-              <td>58,9%</td>
-              <td>Investasi Tinggi (&gt;10 M)</td>
-              <td>Korporasi &amp; Hospitality Mapan</td>
-            </tr>
-            <tr>
-              <td><strong>Bali &amp; Nusa Tenggara</strong></td>
-              <td>Rp 11,99 Triliun</td>
-              <td>22,7%</td>
-              <td>Investasi Tinggi &amp; Sedang</td>
-              <td>Pariwisata Bahari &amp; Resort</td>
-            </tr>
-            <tr>
-              <td><strong>Sumatera</strong></td>
-              <td>Rp 6,39 Triliun</td>
-              <td>12,1%</td>
-              <td>Investasi Rendah (UMKM)</td>
-              <td>Sentra Kriya &amp; Kuliner</td>
-            </tr>
-            <tr>
-              <td><strong>Sulawesi</strong></td>
-              <td>Rp 1,46 Triliun</td>
-              <td>2,8%</td>
-              <td>Investasi Rendah-Sedang</td>
-              <td>Koridor Manado-Likupang</td>
-            </tr>
-            <tr>
-              <td><strong>Kalimantan</strong></td>
-              <td>Rp 1,15 Triliun</td>
-              <td>2,2%</td>
-              <td>Investasi Sedang (Non-DPP)</td>
-              <td>Akomodasi &amp; Jasa Penyangga</td>
-            </tr>
-            <tr>
-              <td><strong>Maluku &amp; Papua</strong></td>
-              <td>Rp 0,69 Triliun</td>
-              <td>1,3%</td>
-              <td>Investasi Nol &amp; Mikro</td>
-              <td>Wilayah Perintis Prioritas</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          Pada 10 Kawasan DPP, <strong>Lombok - Gili Tramena (Rp 2.513,6 Miliar)</strong>, Bromo - Tengger Semeru (Rp 1.966,6 Miliar), dan Labuan Bajo (Rp 1.672,2 Miliar) menyerap investasi terbesar, sedangkan Morotai (Rp 0,2 Miliar) dan Wakatobi (Rp 0 Miliar) membutuhkan percepatan stimulus perintis.
-        </p>
-
-        <div class="brief-section-title">3. Validasi Konsistensi Algoritma Apriori vs FP-Growth</div>
-        <p>
-          Uji silang pada matriks biner 1.471 × 16 dengan <em>min_support</em> 3% membuktikan bahwa <strong>Apriori dan FP-Growth mengekstrak tepat 110 frequent itemset yang 100% identik</strong>. Dari sisi efisiensi waktu pada dimensi matriks 16 kolom, Apriori mencatat rata-rata <strong>2,659 ms</strong> dibanding FP-Growth sebesar 6,492 ms karena rendahnya overhead pembangunan pohon memori, sedangkan FP-Growth tetap unggul secara asimtotik pada dimensi item yang jauh lebih besar.
-        </p>
-
-        <div class="brief-section-title">4. Rekomendasi Kebijakan Strategis</div>
-        <ul>
-          <li><strong>Stimulus Dekonsentrasi Luar Jawa:</strong> Insentif daerah terarah bagi investasi skala menengah (&gt;Rp 500 Juta s/d Rp 10 Miliar) di koridor Maluku, Papua, dan Sulawesi Tenggara.</li>
-          <li><strong>Optimalisasi Momentum Triwulan 2:</strong> Penyelarasan forum kemitraan investasi pada akhir Triwulan 1 untuk menangkap puncak penyerapan modal Q2.</li>
-          <li><strong>Kemitraan Rantai Pasok UMKM:</strong> Integrasi pelaku kriya, tenun, dan kuliner lokal ke dalam rantai pasok industri hospitality kawasan DPP.</li>
-        </ul>
-
-        <div class="brief-signatures">
-          <div class="brief-sign-box">
-            <div>Disusun oleh:</div>
-            <div class="brief-sign-space"></div>
-            <strong>Dharma Mudita · Arga Bayu R. · Yolla F.</strong><br>
-            Tim Peneliti Data Mining 2<br>
-            FTIK Universitas Teknokrat Indonesia
-          </div>
-          <div class="brief-sign-box">
-            <div>Ruang Lingkup Rujukan:</div>
-            <div class="brief-sign-space"></div>
-            <strong>Analisis Sektor Pariwisata Nasional</strong><br>
-            Data Realisasi PMDN Tahun 2025<br>
-            38 Provinsi · 10 Kawasan DPP
-          </div>
-        </div>
-      </div>
+      <a class="back-top arrow-link" href="#atas"><span class="link-arrow" aria-hidden="true">&#8593;</span><span class="link-label">Kembali ke atas</span></a>
     </div>
   </div>
-
-  <!-- Leaflet GIS Engine & Official GeoJSON Boundaries -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/indonesia_geojson.js"></script>
-
-  <!-- Modular JavaScript Engine -->
-  <script src="js/dataset.js"></script>
-  <script src="js/navbar.js"></script>
-  <script src="js/hero.js"></script>
-  <script src="js/ringkasan.js"></script>
-  <script src="js/peta.js"></script>
-  <script src="js/panduan.js"></script>
-  <script src="js/asosiasi.js"></script>
-  <script src="js/kawasan.js"></script>
-  <script src="js/dataset_explorer.js"></script>
-  <script src="js/modal.js"></script>
-  <script src="js/app.js"></script>
-</body>
-</html>
+</footer></body></html>

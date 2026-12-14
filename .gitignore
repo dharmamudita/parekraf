@@ -1,5 +1,7 @@
 ~$*
 *.docx
+!Artikel_JDMSI_Lampung.docx
+!Perencanaan_Data_Mining_2_Lampung.docx
 __pycache__/
 *.pyc
 .vercel
