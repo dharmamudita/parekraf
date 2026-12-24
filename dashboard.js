@@ -6,6 +6,18 @@ function showDashboard({rows: records, rules, sourceCount}) {
   const periods = unique('periode');
 
   const roman = ['', 'I', 'II', 'III', 'IV'];
+  const quarterLabel = period => 'TW ' + roman[Number(period.at(-1))] + ' ' + period.slice(0,4);
+  el('data-period').textContent = 'BKPM · Sektor sekunder · ' + quarterLabel(periods[0]) + '–' + quarterLabel(periods.at(-1));
+  const years = new Map();
+  for (const period of periods) {
+    const year = period.slice(0,4);
+    if (!years.has(year)) years.set(year,[]);
+    years.get(year).push(roman[Number(period.at(-1))]);
+  }
+  for (const [year,quarters] of years) {
+    const range = quarters.length === 1 ? quarters[0] : quarters[0] + '–' + quarters.at(-1);
+    el('year').add(new Option(quarters.length === 4 ? year : year + ' · ' + range,year));
+  }
   const fmt = (n, digits = 2) => n.toLocaleString('id-ID', { maximumFractionDigits: digits });
   const money = n => n >= 1e12 ? 'Rp ' + fmt(n / 1e12, 3) + ' T'
     : n >= 1e9 ? 'Rp ' + fmt(n / 1e9) + ' M' : 'Rp ' + fmt(n);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#143466">
-<title>ParekrafMind: Smart Tourism Investment Intelligence for Creative Economy Growth</title>
+<title>ParekrafMind: Spatial Analysis, Association Rule Mining, and Forecasting of Industrial Investment in Indonesia</title>
 <link rel="icon" href="logo-parekrafmind.png" type="image/png" sizes="160x160">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="lampung.css">
@@ -37,8 +37,8 @@
     </div>
     <div class="wrap hero-content">
       <p class="eyebrow">REKAP INVESTASI INDONESIA</p>
-      <h1 id="project-title">ParekrafMind:<span>Smart Tourism Investment Intelligence for Creative Economy Growth</span></h1>
-      <p>Peta, tren, dan proyeksi investasi industri di 38 provinsi.</p>
+      <h1 id="project-title">ParekrafMind:<span>Spatial Analysis, Association Rule Mining, and Forecasting of Industrial Investment in Indonesia</span></h1>
+      <p>Peta, tren, dan proyeksi realisasi investasi sektor sekunder berdasarkan data BKPM.</p>
       <div class="hero-actions">
         <a class="cta" href="#wilayah">Jelajahi peta <span aria-hidden="true">&#8595;</span></a>
         <a class="text-link" href="#ringkas">Lihat data investasi <span aria-hidden="true">&#8594;</span></a>
@@ -74,10 +74,10 @@
   </section>
   <div class="data-band"><section class="wrap area" id="ringkas">
     <h2>Data realisasi investasi</h2>
-    <p>BKPM · Sektor sekunder · TW III 2023–TW III 2026</p>
+    <p id="data-period">BKPM · Sektor sekunder</p>
 <p id="data-scope" class="credit"></p>
 <form id="filters">
-<label>Tahun<select id="year"><option value="">Semua tahun</option><option value="2023">2023 · III–IV</option><option>2024</option><option>2025</option><option value="2026">2026 · I–III</option></select></label>
+<label>Tahun<select id="year"><option value="">Semua tahun</option></select></label>
 <label>Triwulan<select id="quarter"><option value="">Semua</option></select></label>
 <label>Provinsi<select id="province"><option value="">Seluruh Indonesia</option></select></label>
 <label>Kabupaten atau kota<select id="region"><option value="">Semua daerah</option></select></label>
@@ -100,13 +100,13 @@
 <section><div class="row"><h2>Peringkat</h2><select aria-label="Kelompok peringkat" id="group"><option value="wilayah">Wilayah</option><option value="industri">Industri</option></select></div>
 <p>Pangsa investasi sesuai filter</p><div id="ranking"></div></section>
 </div>
-<details id="detail"><summary>Rincian investasi</summary><div class="row detail-tools"><button id="download" type="button" disabled>Unduh CSV &#8595;</button><input type="search" placeholder="Cari KBLI, negara, wilayah…" aria-label="Cari baris" id="search"></div>
+<details id="detail"><summary>Rincian investasi</summary><div class="row detail-tools"><button id="download" type="button" disabled>Unduh CSV &#8595;</button><input type="search" placeholder="Cari wilayah, industri, atau modal…" aria-label="Cari wilayah, industri, atau jenis modal" id="search"></div>
 <p id="count"></p><p class="mobile-scroll-hint">Geser tabel untuk melihat semua kolom.</p><div class="scroll" role="region" tabindex="0" aria-label="Tabel rincian investasi"><table><thead><tr><th>Periode</th><th>Provinsi</th><th>Kabupaten/kota</th><th>Industri</th><th>Modal</th><th>Realisasi (Rp)</th></tr></thead><tbody id="body"></tbody></table></div>
 <div class="row pager"><button id="prev">← Sebelumnya</button><span id="page"></span><button id="next">Berikutnya →</button></div></section>
 </section></div>
 <section class="wrap area" id="proyeksi">
   <h2>Proyeksi investasi wilayah</h2>
-  <p>Estimasi 1–3 tahun setelah triwulan terakhir dalam dataset.</p>
+  <p>Setiap tahun proyeksi mencakup empat triwulan, dimulai setelah periode terakhir data BKPM.</p>
   <form id="forecast-form">
     <label>Provinsi<select id="forecast-province"><option value="">Seluruh Indonesia</option></select></label>
     <label>Kabupaten atau kota<select id="forecast-district"><option value="">Seluruh provinsi</option></select></label>
@@ -116,7 +116,7 @@
   <div id="forecast-result" aria-live="polite"></div>
   <details class="forecast-method"><summary>Metode dan batas proyeksi</summary>
     <p>Sistem membandingkan metode naif musiman dengan metode musiman yang menambahkan rata-rata perubahan nilai dari triwulan yang sama setahun sebelumnya. Setiap model diuji pada beberapa titik waktu dengan pelatihan dari triwulan terdahulu dan target total empat triwulan berikutnya. Model dengan rata-rata selisih absolut terkecil dipakai.</p>
-    <p>Proyeksi dimulai setelah catatan terakhir dan membutuhkan minimal 12 triwulan berturut-turut hingga periode terbaru dataset. Uji historis mengukur horizon satu tahun. Hasil tahun kedua dan ketiga adalah ekstrapolasi. Proyeksi mengikuti riwayat BKPM dan belum memasukkan perubahan kebijakan, proyek baru, atau inflasi.</p>
+    <p>Proyeksi membutuhkan minimal 12 triwulan berturut-turut hingga periode terbaru. Jendela uji berurutan dapat saling tumpang tindih. Galat historis digunakan untuk memilih model pada horizon empat triwulan. Hasil tahun kedua dan ketiga meneruskan pola model, sehingga ketepatannya memerlukan pengujian tersendiri.</p>
     <p><a class="text-link" href="https://otexts.com/fpp3/tscv.html">Rujukan metode deret waktu</a></p>
   </details>
 </section>

@@ -76,7 +76,7 @@ h1 span {
 }
 .hero-content { text-shadow:0 2px 16px #141519cc; }
 .hero-actions .cta { text-shadow:none; }
-.overview { background:var(--paper); border-block:1px solid var(--line); }
+.overview { margin-block-start:clamp(16px,2.5vw,32px); background:var(--paper); border-block:1px solid var(--line); }
 #province-metrics { display:grid; grid-template-columns:1.35fr 1fr 1fr; }
 #province-metrics div { padding:20px 28px; border-left:1px solid #e4e5e7; }
 #province-metrics div:last-child { border-right:1px solid #e4e5e7; }

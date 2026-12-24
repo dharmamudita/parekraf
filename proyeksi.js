@@ -91,7 +91,9 @@ function setupForecast({rows,provinces,periods,money,fmt}) {
       ' per 4 triwulan · ' + model.windows + ' jendela uji untuk pemilihan model';
     const limitation = document.createElement('p');
     limitation.className = 'forecast-evaluation';
-    limitation.textContent = 'Estimasi berbasis ' + history.length + ' triwulan. Tahun ke-2 dan ke-3 merupakan kelanjutan pola model.';
+    limitation.textContent = 'Estimasi memakai ' + history.length + ' triwulan. ' +
+      (model.windows > 1 ? 'Jendela uji empat triwulan saling tumpang tindih. ' : '') +
+      (Number(horizon.value) > 1 ? 'Hasil setelah tahun pertama meneruskan pola model.' : '');
 
     const actual = forecastTotal(history.slice(-4));
     const blocks = [{name:'Realisasi terakhir',amount:actual,period:label(-3)+' – '+label(0)}];
